@@ -5,6 +5,7 @@ import CatalogDetail from "../../../components/CatalogDetail.astro";
 import { products, services } from "../../../data/catalog";
 import { site } from "../../../config/site";
 import SiteImage from "../../../components/SiteImage.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 import { getSiteImage } from "../../../utils/siteImages";
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -86,6 +87,9 @@ const breadcrumbs = [{ name: "หน้าแรก", url: "/" }, { name: "ส�
         </div>
       </div>
     </section>
+  )}
+  {"faqs" in product && product.faqs && (
+    <FaqSection title={`คำถามที่พบบ่อย: ${product.title}`} items={product.faqs} />
   )}
   <section class="section dark">
     <div class="shell buying-grid">

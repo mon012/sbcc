@@ -7,6 +7,7 @@ import { site } from "../../../config/site";
 import SiteImage from "../../../components/SiteImage.astro";
 import { getSiteImage } from "../../../utils/siteImages";
 import ProjectReels from "../../../components/ProjectReels.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
@@ -70,6 +71,9 @@ const breadcrumbs = [{ name: "หน้าแรก", url: "/" }, { name: "บ�
       titleId="coring-reels-title"
       clipLabel="วิดีโองานเจาะคอริ่ง SBCC"
     />
+  )}
+  {"faqs" in service && service.faqs && (
+    <FaqSection title={`คำถามที่พบบ่อย: ${service.title}`} items={service.faqs} />
   )}
   <section class="section dark">
     <div class="shell service-process">

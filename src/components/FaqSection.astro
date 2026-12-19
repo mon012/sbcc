@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  items: readonly { q: string; a: string }[];
+}
+const { title, items } = Astro.props;
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<section class="section faq-section">
+  <div class="shell faq-grid">
+    <h2 class="section-title">{title}</h2>
+    <div class="faq">
+      {items.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq-grid{display:grid;gap:clamp(2rem,5vw,4rem)}
+  .faq{border-top:1px solid #b8d1da}
+  details{border-bottom:1px solid #b8d1da}
+  summary{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.1rem 0;color:var(--navy-deep);font-family:"Noto Sans Thai",Arial,sans-serif;font-size:1.1rem;font-weight:700;line-height:1.5;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{flex:0 0 auto;margin-top:.15rem;color:var(--brand);font-size:1.25rem;line-height:1;content:"+"}
+  details[open] summary::after{content:"−"}
+  details p{margin:0;padding:0 0 1.25rem;color:#334654;font-size:1.02rem;line-height:1.8}
+  @media(min-width:850px){.faq-grid{grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)}}
+</style>
